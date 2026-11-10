@@ -19,7 +19,7 @@ plt.ylabel("Price")
 plt.show()
 
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.3, random_state=101
+    X, y, test_size=0.3, random_state=0
 )
 
 model = LinearRegression()
