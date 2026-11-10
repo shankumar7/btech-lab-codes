@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 
-df = pd.read_csv("Sample.csv")
+df = pd.read_csv("realest_week4.csv")
 
 X = df.iloc[:, 0:1]
 y = df.iloc[:, -1]

@@ -6,7 +6,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn import metrics
 
-df = pd.read_csv("sample.csv")
+df = pd.read_csv("heart.csv")
 
 X = df.iloc[:, :-1]
 y = df.iloc[:, -1]

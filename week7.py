@@ -4,7 +4,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import classification_report, confusion_matrix
 
-df = pd.read_csv("Sample.csv")
+df = pd.read_csv("iris.csv")
 
 X = df.iloc[:, :-1].values
 y = df.iloc[:, -1].values

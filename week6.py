@@ -6,7 +6,7 @@ from sklearn.tree import DecisionTreeClassifier, plot_tree
 from sklearn.metrics import confusion_matrix, accuracy_score, classification_report
 
 # Load dataset
-df = pd.read_csv("Sample.csv")
+df = pd.read_csv("iris.csv")
 
 print("Dataset Length:", len(df))
 print("Dataset Shape:", df.shape)

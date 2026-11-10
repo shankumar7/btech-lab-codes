@@ -6,7 +6,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error, mean_absolute_error
 
-df = pd.read_csv("Sample.csv")
+df = pd.read_csv("realest.csv")
 
 X = df.iloc[:, :-1]
 y = df.iloc[:, -1]
