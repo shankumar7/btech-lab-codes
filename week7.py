@@ -19,10 +19,10 @@ scaler.fit(X_train)
 X_train = scaler.transform(X_train)
 X_test = scaler.transform(X_test)
 
-classifier = KNeighborsClassifier(n_neighbors=5)
-classifier.fit(X_train, y_train)
+model = KNeighborsClassifier(n_neighbors=5)
+model.fit(X_train, y_train)
 
-y_pred = classifier.predict(X_test)
+y_pred = model.predict(X_test)
 
 print(confusion_matrix(y_test, y_pred))
 print(classification_report(y_test, y_pred, zero_division=0))
