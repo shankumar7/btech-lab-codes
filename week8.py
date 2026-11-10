@@ -25,8 +25,8 @@ print(cm)
 
 sns.heatmap(pd.DataFrame(cm), annot=True, fmt="g", cmap="YlGnBu")
 plt.title("Confusion Matrix")
-plt.xlabel("Predicted")
-plt.ylabel("Actual")
+plt.xlabel("Predicted target")
+plt.ylabel("Actual target")
 plt.show()
 
 print("Accuracy:", metrics.accuracy_score(y_test, y_pred))

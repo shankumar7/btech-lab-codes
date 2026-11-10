@@ -14,6 +14,6 @@ print("Cluster Labels: \n", labels)
 print("Cluster Centers: \n", model.cluster_centers_)
 
 plt.scatter(X.iloc[:, 0], X.iloc[:, 1], c=labels)
-plt.xlabel("Feature 1")
-plt.ylabel("Feature 2")
+plt.xlabel("SepalLengthCm")
+plt.ylabel("SepalWidthCm")
 plt.show()

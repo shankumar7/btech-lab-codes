@@ -14,8 +14,8 @@ y = df.iloc[:, -1]
 print(df.head())
 
 sns.scatterplot(x=X.iloc[:, 0], y=y)
-plt.xlabel("Feature 1")
-plt.ylabel("Target")
+plt.xlabel("Bedroom")
+plt.ylabel("Price")
 plt.show()
 
 X_train, X_test, y_train, y_test = train_test_split(
