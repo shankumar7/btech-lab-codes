@@ -1,0 +1,151 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Node {
+    int key;
+    int value;
+    struct Node* prev;
+    struct Node* next;
+} Node;
+
+typedef struct {
+    int capacity;
+    int size;
+    Node** table;
+    Node* head;
+    Node* tail;
+} LRUCache;
+
+int hash(int key, int capacity) {
+    return key % capacity;
+}
+
+Node* createNode(int key, int value) {
+    Node* node = (Node*)malloc(sizeof(Node));
+    node->key = key;
+    node->value = value;
+    node->prev = NULL;
+    node->next = NULL;
+    return node;
+}
+
+LRUCache* createCache(int capacity) {
+    LRUCache* cache = (LRUCache*)malloc(sizeof(LRUCache));
+    cache->capacity = capacity;
+    cache->size = 0;
+    cache->table = (Node**)calloc(capacity, sizeof(Node*));
+    cache->head = NULL;
+    cache->tail = NULL;
+    return cache;
+}
+
+void removeNode(LRUCache* cache, Node* node) {
+    if (node->prev)
+        node->prev->next = node->next;
+    else
+        cache->head = node->next;
+
+    if (node->next)
+        node->next->prev = node->prev;
+    else
+        cache->tail = node->prev;
+}
+
+void insertFront(LRUCache* cache, Node* node) {
+    node->next = cache->head;
+    node->prev = NULL;
+
+    if (cache->head)
+        cache->head->prev = node;
+
+    cache->head = node;
+
+    if (cache->tail == NULL)
+        cache->tail = node;
+}
+
+void moveToFront(LRUCache* cache, Node* node) {
+    removeNode(cache, node);
+    insertFront(cache, node);
+}
+
+void deleteLRU(LRUCache* cache) {
+    if (cache->tail == NULL)
+        return;
+
+    int idx = hash(cache->tail->key, cache->capacity);
+    cache->table[idx] = NULL;
+
+    Node* temp = cache->tail;
+    removeNode(cache, temp);
+    free(temp);
+    cache->size--;
+}
+
+int get(LRUCache* cache, int key) {
+    int idx = hash(key, cache->capacity);
+    Node* node = cache->table[idx];
+
+    if (node == NULL || node->key != key)
+        return -1;
+
+    moveToFront(cache, node);
+    return node->value;
+}
+
+void put(LRUCache* cache, int key, int value) {
+    int idx = hash(key, cache->capacity);
+    Node* node = cache->table[idx];
+
+    if (node != NULL && node->key == key) {
+        node->value = value;
+        moveToFront(cache, node);
+        return;
+    }
+
+    if (cache->size == cache->capacity)
+        deleteLRU(cache);
+
+    Node* newNode = createNode(key, value);
+    insertFront(cache, newNode);
+    cache->table[idx] = newNode;
+    cache->size++;
+}
+
+void display(LRUCache* cache) {
+    Node* temp = cache->head;
+    while (temp) {
+        printf("(%d,%d) ", temp->key, temp->value);
+        temp = temp->next;
+    }
+    printf("\n");
+}
+
+int main() {
+    int capacity, q;
+    scanf("%d", &capacity);
+
+    LRUCache* cache = createCache(capacity);
+
+    scanf("%d", &q);
+
+    while (q--) {
+        int type;
+        scanf("%d", &type);
+
+        if (type == 1) {
+            int key, value;
+            scanf("%d %d", &key, &value);
+            put(cache, key, value);
+        } else if (type == 2) {
+            int key;
+            scanf("%d", &key);
+            int result = get(cache, key);
+            printf("%d\n", result);
+        } else if (type == 3) {
+            display(cache);
+        }
+    }
+
+    return 0;
+}
