@@ -12,6 +12,10 @@ Lab programs from my B.Tech in Computer Science (Data Science) at CMR College of
 | [`3rd-year-sem-5/big-data-analytics`](3rd-year-sem-5/big-data-analytics) | Big data analytics: Hadoop MapReduce word count and Java programs | Java |
 | [`3rd-year-sem-5/machine-learning`](3rd-year-sem-5/machine-learning) | Machine learning: linear and logistic regression, decision trees, KNN, K-Means ([program list](3rd-year-sem-5/machine-learning/programs.md)) | Python |
 
+## Architecture diagram
+
+[![Architecture diagram for shankumar7/btech-lab-codes](https://gitdiagram.com/shankumar7/btech-lab-codes/diagram.png)](https://gitdiagram.com/shankumar7/btech-lab-codes)
+
 ## Running the programs
 
 - **C:** `gcc file.c -o file && ./file`
